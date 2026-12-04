@@ -1,22 +1,12 @@
 library(knitr)
 
 dir.create("results", showWarnings = FALSE)
-dir.create("cache",   showWarnings = FALSE)
-
-knit_hooks$set(gc = function(before, options, envir) {
-  if (!before) {
-    gc(full = TRUE)
-    Sys.sleep(0.5)
-  }
-})
 
 opts_chunk$set(
-  gc         = TRUE,
-  cache      = TRUE,
-  cache.path = "cache/"
+  cache = FALSE
 )
 
-knit("group32_part1.Rmd", output = "group32_part1.md")
+knit("nhanes_sbp_analysis.Rmd", output = "nhanes_sbp_analysis.md")
 
 renames <- c(
   "appendix-conditions-1.png"  = "appendix_condition1_fitted.png",
@@ -60,10 +50,10 @@ for (old in names(renames)) {
   if (file.exists(src)) file.rename(src, dst)
 }
 
-md <- readLines("group32_part1.md", warn = FALSE)
+md <- readLines("nhanes_sbp_analysis.md", warn = FALSE)
 for (old in names(renames)) {
   md <- gsub(old, renames[[old]], md, fixed = TRUE)
 }
-writeLines(md, "group32_part1.md")
+writeLines(md, "nhanes_sbp_analysis.md")
 
 cat("\nDone. Outputs saved to results/\n")

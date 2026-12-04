@@ -1,7 +1,7 @@
 ---
-title: "Group 32 – Part 1"
-author: "Group 32"
-date: "`r Sys.Date()`"
+title: "NHANES Systolic Blood Pressure Analysis"
+author: "Sherry Wang"
+date: "2026"
 output: pdf_document
 geometry: margin=0.5in
 urlcolor: blue
@@ -17,13 +17,6 @@ dir.create("results", showWarnings = FALSE)
 ```
 
 ```{r packages, cache=FALSE}
-####################################
-### uncomment and run once, then comment back ###
-## ALL YOUR TESTS WILL FAIL IF YOU LEAVE THESE LINES UNCOMMENTED ##
-# install.packages("NHANES")
-# install.packages("cowplot")
-# install.packages("car")
-####################################
 library(NHANES)
 library(dplyr)
 library(tidyr)

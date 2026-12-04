@@ -11,3 +11,6 @@ poster.fdb_latexmk
 poster.synctex.gz
 poster.xdv
 .DS_Store
+cache/
+nhanes_sbp_analysis.md
+*.html
